@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Birthday Surprise!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #ff4081;
+            display: none;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 5px #fff;
+        }
+
+        button {
+            padding: 20px 40px;
+            font-size: 1.8em;
+            border: none;
+            border-radius: 15px;
+            background-color: #ff4081;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #ff79a9;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Floating balloons */
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            background-color: #ff4081;
+            border-radius: 50% 50% 50% 50%;
+            animation: float 6s infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh); }
+            50% { transform: translateY(50vh); }
+            100% { transform: translateY(-10vh); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: red;
+            opacity: 0.8;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="birthdayMessage">🎉 Happy Birthday iPhone wala ke sister! 🎉</h1>
+    <button onclick="showMessage()">Click Here!</button>
+
+    <script>
+        function showMessage() {
+            document.getElementById('birthdayMessage').style.display = 'block';
+            createConfetti();
+        }
+
+        // Add floating balloons
+        for(let i=0; i<12; i++){
+            let balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.random() * window.innerWidth + 'px';
+            balloon.style.backgroundColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            balloon.style.animationDuration = (5 + Math.random()*5) + 's';
+            document.body.appendChild(balloon);
+        }
+
+        // Add confetti when button clicked
+        function createConfetti(){
+            for(let i=0; i<50; i++){
+                let confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.backgroundColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+                confetti.style.animationDuration = (2 + Math.random()*3) + 's';
+                document.body.appendChild(confetti);
+                // Remove confetti after 3s
+                setTimeout(() => { confetti.remove(); }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
